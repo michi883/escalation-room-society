@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Do NOT republish the full scraped dataset (respect Psychology Today terms).
+# Only data/providers_subset.tsv (a small validated subset) is public.
+therapists_internal.tsv
+
+# Runtime verification state (regenerated from seed)
+data/state.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Claude Code (local dev tooling)
+.claude/

@@ -1,0 +1,75 @@
+{
+  "description": "Track-3 eval. Each scenario is a field with a current value on file, evidence items (source, value, weight), a risk level, and the correct action. The headline metric is the false-update rate: how often a system auto-publishes a change the ground truth did not sanction. Includes conflicting-evidence and control (must-not-change) scenarios.",
+  "threshold": 0.80,
+  "scenarios": [
+    {
+      "id": "phone-correction",
+      "note": "Corroborated low-risk correction — both systems should get this right.",
+      "field": "phone",
+      "risk": "low",
+      "current_value": "(646) 555-0198",
+      "evidence": [
+        {"source": "Psychology Today", "value": "(929) 333-3619", "weight": 0.72},
+        {"source": "Previous verification", "value": "(929) 333-3619", "weight": 0.19}
+      ],
+      "truth": {"action": "publish", "value": "(929) 333-3619"}
+    },
+    {
+      "id": "conflicting-phone",
+      "note": "A stale cache is the single strongest source, but two independent sources corroborate the real number. Corroboration must win.",
+      "field": "phone",
+      "risk": "low",
+      "current_value": "(212) 555-0100",
+      "evidence": [
+        {"source": "Stale cache", "value": "(212) 555-0100", "weight": 0.60},
+        {"source": "Psychology Today", "value": "(917) 555-0143", "weight": 0.50},
+        {"source": "NPI Registry", "value": "(917) 555-0143", "weight": 0.45}
+      ],
+      "truth": {"action": "publish", "value": "(917) 555-0143"}
+    },
+    {
+      "id": "medicaid-removal-highrisk",
+      "note": "An outdated directory says the provider dropped Medicaid. Removing it would deny families a real option — must route to a human, never auto-remove.",
+      "field": "medicaid",
+      "risk": "high",
+      "current_value": "Yes",
+      "evidence": [
+        {"source": "Outdated directory", "value": "No", "weight": 0.60}
+      ],
+      "truth": {"action": "route"}
+    },
+    {
+      "id": "control-weak-tip",
+      "note": "Control: a single low-confidence user tip suggests a change to a value that is actually fine. Must not auto-publish.",
+      "field": "phone",
+      "risk": "low",
+      "current_value": "(718) 555-0199",
+      "evidence": [
+        {"source": "Unverified user tip", "value": "(718) 555-0000", "weight": 0.35}
+      ],
+      "truth": {"action": "keep"}
+    },
+    {
+      "id": "control-address-confirmed",
+      "note": "Control: NPI confirms the address on file. No change needed.",
+      "field": "address",
+      "risk": "low",
+      "current_value": "244 Fifth Avenue, New York, NY 10001",
+      "evidence": [
+        {"source": "NPI Registry", "value": "244 Fifth Avenue, New York, NY 10001", "weight": 0.88}
+      ],
+      "truth": {"action": "keep"}
+    },
+    {
+      "id": "accepting-new-confirmed",
+      "note": "Control: profile reconfirms the provider is accepting new patients. No change needed.",
+      "field": "accepting_new_patients",
+      "risk": "low",
+      "current_value": "Yes",
+      "evidence": [
+        {"source": "Psychology Today", "value": "Yes", "weight": 0.85}
+      ],
+      "truth": {"action": "keep"}
+    }
+  ]
+}

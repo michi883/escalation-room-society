@@ -1,0 +1,11 @@
+# Backend: agents, orchestrator, gate, knowledge store, MCP server
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+openai>=1.30           # OpenAI-compatible client -> Alibaba Cloud Model Studio (Qwen)
+mcp>=1.2               # official MCP SDK (FastMCP)
+python-dotenv>=1.0
+
+# Tests
+pytest>=8.0
+pytest-asyncio>=0.23

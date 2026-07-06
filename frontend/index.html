@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenPanels</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brand">
+      <span class="logo">◆</span>
+      <div>
+        <div class="brand-name">OpenPanels</div>
+        <div class="brand-sub">AI-maintained verified openings for Medicaid families</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="mode-badge" class="mode-badge">…</span>
+    </div>
+  </header>
+
+  <!-- ===================== DIRECTORY VIEW ===================== -->
+  <main id="directory-view" class="directory">
+    <div class="dir-head">
+      <h1>Provider openings for Medicaid families</h1>
+      <div id="dir-stats" class="dir-stats"></div>
+    </div>
+    <div id="dir-filters" class="dir-filters"></div>
+    <div id="provider-grid" class="provider-grid"></div>
+  </main>
+
+  <!-- ===================== PROVIDER VIEW ====================== -->
+  <main id="provider-view" class="layout hidden">
+    <section class="left-col">
+      <button id="back-btn" class="back-link">← All providers</button>
+
+      <section class="provider" id="provider">
+        <div class="provider-head">
+          <div>
+            <h1 id="p-name">—</h1>
+            <div class="p-meta">
+              <span id="p-cred" class="p-cred"></span>
+              <span id="p-npi" class="p-npi hidden"></span>
+            </div>
+            <div id="p-location" class="p-location"></div>
+          </div>
+          <div class="verify-strip">
+            <span id="status-pill" class="pill pill-neutral">Not yet verified</span>
+            <span id="verified-date" class="verified-date"></span>
+          </div>
+        </div>
+
+        <div class="trust-panel">
+          <div class="trust-row">
+            <span class="trust-label">Confidence</span>
+            <span id="conf-num" class="trust-num">0.41</span>
+          </div>
+          <div class="conf-track"><div id="conf-fill" class="conf-fill"></div></div>
+        </div>
+
+        <h2 class="section-title">Verified details</h2>
+        <div id="fields" class="fields"></div>
+
+        <div id="handoff" class="handoff hidden">
+          <div class="handoff-head">
+            <span class="handoff-icon">→</span>
+            <span>Routed to <strong>Escalation Room Live</strong> for human review</span>
+          </div>
+          <ul id="handoff-list" class="handoff-list"></ul>
+        </div>
+
+        <h2 class="section-title">Evidence
+          <span class="section-hint">click “Why do I trust this?” to see which agent found it</span>
+        </h2>
+        <div id="evidence" class="evidence"></div>
+
+        <h2 class="section-title">Verification history</h2>
+        <ul id="history" class="history"></ul>
+
+        <footer class="page-footer">Powered by Qwen on Alibaba Cloud</footer>
+      </section>
+    </section>
+
+    <!-- RIGHT: guided investigation -->
+    <aside class="journey">
+      <div class="escalation-card">
+        <div id="report-block">
+          <div class="esc-label">Report a problem</div>
+          <form id="issue-form" class="issue-list">
+            <label class="issue"><input type="radio" name="issue" value="I called this number and it was disconnected." checked><span>I called this number and it was disconnected.</span></label>
+            <label class="issue"><input type="radio" name="issue" value="They said they are not accepting Medicaid."><span>They said they are not accepting Medicaid.</span></label>
+            <label class="issue"><input type="radio" name="issue" value="They are not accepting new teen patients."><span>They are not accepting new teen patients.</span></label>
+            <label class="issue"><input type="radio" name="issue" value="The address looks incorrect."><span>The address looks incorrect.</span></label>
+            <label class="issue"><input type="radio" name="issue" value="__other__"><span>Other…</span></label>
+          </form>
+          <input id="other-input" class="other-input hidden" type="text" placeholder="Describe the issue" />
+          <button id="start-btn" class="btn btn-primary">Report this problem ▶</button>
+          <button id="reset-btn" class="btn btn-ghost-dark hidden">↻ Reset &amp; try again</button>
+        </div>
+
+        <div id="resolved-block" class="resolved-block hidden">
+          <div class="resolved-badge">✓</div>
+          <div class="resolved-text">
+            <div class="resolved-title">Escalation resolved</div>
+            <div class="resolved-sub">Safe, corroborated fixes were published. This page is verified today.</div>
+          </div>
+        </div>
+
+        <button id="done-btn" class="btn btn-primary hidden">← Back to all providers</button>
+      </div>
+
+      <ol class="rail" id="rail">
+        <li class="milestone" data-m="1"><span class="m-dot"></span><span class="m-num">1</span><span class="m-title">Complaint received</span></li>
+        <li class="milestone" data-m="2"><span class="m-dot"></span><span class="m-num">2</span><span class="m-title">Evidence found</span></li>
+        <li class="milestone" data-m="3"><span class="m-dot"></span><span class="m-num">3</span><span class="m-title">Confidence updated</span></li>
+        <li class="milestone" data-m="4"><span class="m-dot"></span><span class="m-num">4</span><span class="m-title">Provider page updated</span></li>
+        <li class="milestone" data-m="5"><span class="m-dot"></span><span class="m-num">5</span><span class="m-title">Needs human review</span></li>
+        <li class="milestone" data-m="6"><span class="m-dot"></span><span class="m-num">6</span><span class="m-title">Complete</span></li>
+      </ol>
+
+      <div class="detail-panel">
+        <div class="detail-head" id="detail-head">
+          <div class="dh-title">Ready to investigate</div>
+          <div class="dh-sub">Pick an issue and press “Report this problem”.</div>
+        </div>
+        <ul class="detail-body" id="detail-body"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
