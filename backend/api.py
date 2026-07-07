@@ -25,9 +25,21 @@ app = FastAPI(title="Escalation Room Society")
 app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
 
+@app.middleware("http")
+async def force_inline_browser_rendering(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["Content-Disposition"] = "inline"
+    return response
+
+
 @app.get("/")
 async def index():
     return FileResponse(FRONTEND_DIR / "index.html")
+
+
+@app.get("/healthz")
+async def healthz():
+    return {"ok": True}
 
 
 @app.get("/api/mode")

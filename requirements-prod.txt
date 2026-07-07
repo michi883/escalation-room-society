@@ -1,0 +1,8 @@
+# Production web app runtime. Keep this smaller than requirements.txt so the
+# Function Compute bundle does not include test or MCP-only dependencies.
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+openai>=1.30
+python-dotenv>=1.0
+exceptiongroup>=1.2

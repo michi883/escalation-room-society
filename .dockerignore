@@ -1,0 +1,10 @@
+.git
+.claude
+.pytest_cache
+.venv
+__pycache__
+*.py[cod]
+.DS_Store
+.env
+data/state.json
+therapists_internal.tsv

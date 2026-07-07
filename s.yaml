@@ -1,0 +1,67 @@
+edition: 3.0.0
+name: escalation-room-society
+access: qwen-prod
+
+resources:
+  web:
+    component: fc3
+    actions:
+      pre-deploy:
+        - run: >-
+            export PATH=/usr/local/envs/py310/bin:$PATH && rm -rf ./python &&
+            pip3 install -r requirements-prod.txt -t ./python --platform
+            manylinux2014_x86_64 --implementation cp --python-version 3.10
+            --abi cp310 --only-binary=:all:
+          path: ./
+    props:
+      region: us-west-1
+      functionName: escalation-room-society
+      description: OpenPanels escalation investigation society powered by Qwen
+      runtime: custom.debian10
+      handler: index.handler
+      timeout: 300
+      diskSize: 512
+      internetAccess: true
+      cpu: 0.5
+      memorySize: 1024
+      instanceConcurrency: 20
+      customDomain:
+        domainName: auto
+        protocol: HTTP
+        route:
+          path: /*
+          qualifier: LATEST
+      customRuntimeConfig:
+        port: 9000
+        command:
+          - python3
+          - -m
+          - uvicorn
+          - backend.api:app
+          - --host
+          - 0.0.0.0
+          - --port
+          - '9000'
+      environmentVariables:
+        MOCK_MODE: '0'
+        STEP_DELAY: '0.2'
+        QWEN_BASE_URL: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+        QWEN_MODEL: qwen-plus
+        QWEN_DECISION_MODEL: qwen-max
+        ENABLE_TWILIO: '0'
+        PATH: /var/fc/lang/python3.10/bin:/usr/local/bin/apache-maven/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/ruby/bin:/opt/bin:/code:/code/bin
+        LD_LIBRARY_PATH: /code:/code/lib:/usr/local/lib:/opt/lib:/opt/php8.1/lib:/opt/php8.0/lib:/opt/php7.2/lib
+        PYTHONPATH: /opt/python:/code:/code/python
+        TZ: UTC
+      code: ./
+      triggers:
+        - triggerName: http-trigger
+          triggerType: http
+          qualifier: LATEST
+          description: Public web entrypoint
+          triggerConfig:
+            authType: anonymous
+            disableURLInternet: false
+            methods:
+              - GET
+              - POST
